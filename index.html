@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>16+ Pass</title>
+  <title>18+ Pass</title>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
@@ -46,9 +46,9 @@
     .watermark {
       position: absolute;
       right: -25px;
-      top: 90px;
-      width: 155px;
-      opacity: 0.22;
+      top: 30px;
+      width: 180px;
+      opacity: 0.15;
       pointer-events: none;
       z-index: 0;
     }
@@ -349,7 +349,7 @@
         </div>
 
         <div class="age-label">Aldersgrænse</div>
-        <div class="age-value">16+</div>
+        <div class="age-value">18+</div>
       </div>
     </div>
   </main>
@@ -366,7 +366,7 @@
       : new QRCode(
           document.getElementById("qrcode"),
           {
-            text: "AGE:16+|INIT",
+            text: "AGE:18+|INIT",
             width: 240,
             height: 240,
             colorDark: "#000000",
@@ -382,7 +382,7 @@
 
     function nextQR() {
       sequence++;
-      const payload = "AGE:16+|" + Date.now() + "|" + sequence;
+      const payload = "AGE:18+|" + Date.now() + "|" + sequence;
       qr.makeCode(payload);
     }
 
