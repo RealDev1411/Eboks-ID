@@ -205,7 +205,7 @@
     function makeQR() {
       const box = document.getElementById("qrcode");
       box.innerHTML = "";
-      const age = (ageInput.value || "18+").trim();
+      const age = (ageInput.value || "16").trim();
       const payload = `AGE:${age}|T:${Date.now().toString(36)}|R:${Math.random().toString(36).slice(2, 7)}`;
       new QRCode(box, {
         text: payload,
