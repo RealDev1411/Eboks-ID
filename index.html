@@ -250,10 +250,45 @@
 
 <body>
   <main class="phone-card">
-    <!-- Dekorativt vandmærke -->
-    <svg class="watermark" viewBox="0 0 180 180" aria-hidden="true">
-      <g id="watermarkDots" fill="white"></g>
-    </svg>
+ <svg class="watermark"
+     viewBox="0 0 180 180"
+     aria-hidden="true">
+
+  <g id="watermarkDots" fill="white"></g>
+
+  <g fill="none"
+     stroke="white"
+     stroke-width="3"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <!-- Yderste buer -->
+    <path d="M68 104
+             C48 78 66 64 79 82
+             L90 69
+             L101 82
+             C114 64 132 78 112 104"/>
+
+    <!-- Inderste buer -->
+    <path d="M80 104
+             Q69 87 81 80"/>
+
+    <path d="M100 104
+             Q111 87 99 80"/>
+
+    <!-- Midterdekoration -->
+    <path d="M90 80 V104"/>
+
+    <!-- Top -->
+    <circle cx="90" cy="62" r="4"/>
+
+    <!-- Dobbelt bund -->
+    <path d="M68 108 H112"/>
+    <path d="M72 115 H108"/>
+
+  </g>
+
+</svg>
 
     <!-- Digitalt ur og profilbillede -->
     <div class="top-header">
