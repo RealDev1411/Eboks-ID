@@ -10,6 +10,7 @@
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
   <style>
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -24,6 +25,7 @@
         #0AB969 50%,
         #19BE71 100%
       );
+      min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       justify-content: center;
@@ -40,6 +42,8 @@
       overflow: hidden;
     }
 
+    /* Dekorativt vandmærke */
+
     .watermark {
       position: absolute;
       right: -25px;
@@ -47,9 +51,13 @@
       width: 155px;
       opacity: 0.15;
       pointer-events: none;
+      z-index: 0;
     }
 
+    /* Overskrift */
+
     .title {
+      position: relative;
       display: inline-block;
       background: #007943;
       border-radius: 5px;
@@ -58,7 +66,10 @@
       font-weight: 500;
       letter-spacing: -0.4px;
       margin-bottom: 20px;
+      z-index: 1;
     }
+
+    /* Profilbillede og ur */
 
     .top-header {
       position: relative;
@@ -67,6 +78,7 @@
       align-items: center;
       gap: 12px;
       margin-bottom: 24px;
+      z-index: 1;
     }
 
     .timestamp {
@@ -79,6 +91,7 @@
       color: #ffffff;
       border-radius: 4px;
       padding: 6px 8px;
+      white-space: nowrap;
     }
 
     .avatar-wrap {
@@ -93,39 +106,73 @@
     }
 
     .avatar-wrap img {
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 9px;
     }
 
+    #fileInput {
+      display: none;
+    }
+
+    /* Hvidt panel */
+
     .qr-panel {
       position: relative;
+      width: 100%;
       background: #ffffff;
       color: #101822;
       border-radius: 10px;
       padding: 22px 18px 30px;
+      text-align: center;
+      z-index: 1;
     }
 
+    .demo-label {
+      display: block;
+      width: 100%;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      text-align: center;
     }
+
+    /* QR-kodens container */
 
     .qr-stage {
       position: relative;
-      display: inline-flex;
-      padding: 12px;
+      display: block;
+      width: 240px;
+      height: 240px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 0;
       background: #ffffff;
     }
 
     #qrcode {
-      width: 240px;
-      height: 240px;
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
     }
 
     #qrcode img,
     #qrcode canvas {
-      width: 100%;
-      height: 100%;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
     }
+
+    /* Fødselsdagskage */
 
     .center-badge {
       position: absolute;
@@ -134,19 +181,30 @@
       transform: translate(-50%, -50%);
       width: 46px;
       height: 46px;
-      border: 5px solid white;
+      border: 5px solid #ffffff;
       border-radius: 9px;
       background: #0AB969;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      z-index: 10;
     }
 
     .center-badge svg {
+      display: block;
       width: 25px;
       height: 25px;
       fill: #ffffff;
+    }
+
+    /* Information under QR-koden */
+
+    .info-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
     }
 
     .info-pill {
@@ -159,17 +217,18 @@
       font-size: 13px;
       padding: 6px 12px;
       border-radius: 999px;
-      margin-top: 16px;
     }
 
     .info-pill svg {
       width: 15px;
       height: 15px;
+      flex-shrink: 0;
     }
 
     .age-label {
       color: #64748b;
       font-size: 15px;
+      font-weight: 400;
       margin-top: 20px;
     }
 
@@ -180,9 +239,7 @@
       margin-top: 6px;
     }
 
-    #fileInput {
-      display: none;
-    }
+    /* Animationsknap */
 
     #toggleQR {
       margin-top: 18px;
@@ -190,8 +247,44 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       background: #f1f5f9;
+      color: #101822;
+      font-family: inherit;
+      font-size: 13px;
       cursor: pointer;
     }
+
+    @media (max-width: 350px) {
+
+      .phone-card {
+        padding: 20px 10px;
+      }
+
+      .top-header {
+        grid-template-columns: 1fr 88px 1fr;
+        gap: 6px;
+      }
+
+      .avatar-wrap {
+        width: 88px;
+        height: 88px;
+      }
+
+      .timestamp {
+        font-size: 13px;
+        padding: 5px;
+      }
+
+      .qr-panel {
+        padding: 18px 10px 24px;
+      }
+
+      .qr-stage {
+        width: 220px;
+        height: 220px;
+      }
+
+    }
+
   </style>
 </head>
 
@@ -201,8 +294,12 @@
 
     <!-- Dekorativt vandmærke -->
 
-    <svg class="watermark" viewBox="0 0 180 180">
+    <svg class="watermark"
+         viewBox="0 0 180 180"
+         aria-hidden="true">
+
       <g id="watermarkDots" fill="white"></g>
+
     </svg>
 
     <!-- Overskrift -->
@@ -228,7 +325,7 @@
 
       </div>
 
-      <div></div>
+      <div aria-hidden="true"></div>
 
     </div>
 
@@ -236,7 +333,7 @@
            id="fileInput"
            accept="image/*">
 
-    <!-- Hvidt QR-panel -->
+    <!-- QR-panel -->
 
     <div class="qr-panel">
 
@@ -244,11 +341,11 @@
         DEMO – Ikke gyldigt ID
       </div>
 
+      <!-- QR-kode og kage i samme container -->
+
       <div class="qr-stage">
 
         <div id="qrcode"></div>
-
-        <!-- Fødselsdagskage -->
 
         <div class="center-badge">
 
@@ -258,15 +355,18 @@
               M6 1 Q2 6 6 6 Q10 6 6 1
               M12 1 Q8 6 12 6 Q16 6 12 1
               M18 1 Q14 6 18 6 Q22 6 18 1
+
               M5 7 H7 V11 H5 Z
               M11 7 H13 V11 H11 Z
               M17 7 H19 V11 H17 Z
+
               M2 14 Q0 11 5 11 H19
               Q24 11 22 14 V16
               Q19 19 17 16
               Q14 19 12 16
               Q9 19 7 16
               Q4 19 2 16 Z
+
               M2 19
               Q5 21 7 19
               Q10 21 12 19
@@ -283,9 +383,9 @@
 
       <!-- Information under QR-koden -->
 
-      <div>
+      <div class="info-stack">
 
-        <span class="info-pill">
+        <div class="info-pill">
 
           <svg viewBox="0 0 24 24"
                fill="none"
@@ -298,23 +398,25 @@
 
           </svg>
 
-          QR-koden indeholder: demodata
+          <span>
+            QR-koden indeholder: demodata
+          </span>
 
-        </span>
+        </div>
+
+        <div class="age-label">
+          Aldersgrænse
+        </div>
+
+        <div class="age-value">
+          18+ (demo)
+        </div>
+
+        <button id="toggleQR">
+          Start animation
+        </button>
 
       </div>
-
-      <div class="age-label">
-        Aldersgrænse
-      </div>
-
-      <div class="age-value">
-        18+ (demo)
-      </div>
-
-      <button id="toggleQR">
-        Pause animation
-      </button>
 
     </div>
 
@@ -330,7 +432,7 @@
     let sequence = 0;
     let qrTimer = null;
 
-    // Generering af demo-QR-kode
+    // Generer demo-QR-kode
 
     const qr = new QRCode(
       document.getElementById("qrcode"),
@@ -377,7 +479,7 @@
 
     }
 
-    // Pauseknap
+    // Start og stop animation
 
     const toggleQR =
       document.getElementById("toggleQR");
@@ -387,32 +489,22 @@
       if (qrTimer !== null) {
 
         stopQR();
-        toggleQR.textContent = "Start animation";
+
+        toggleQR.textContent =
+          "Start animation";
 
       } else {
 
         startQR();
-        toggleQR.textContent = "Pause animation";
+
+        toggleQR.textContent =
+          "Pause animation";
 
       }
 
     });
 
-    // Reduceret bevægelse
-
-    if (!window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches) {
-
-      startQR();
-
-    } else {
-
-      toggleQR.textContent = "Start animation";
-
-    }
-
-    // Digitalt ur med kolon og sekunder
+    // Digitalt ur
 
     function updateClock() {
 
@@ -453,7 +545,11 @@
         avatarImg.src = savedAvatar;
       }
 
-    } catch (error) {}
+    } catch (error) {
+
+      console.log("Profilbillede kunne ikke indlæses.");
+
+    }
 
     document.getElementById("fileInput")
       .addEventListener("change", (event) => {
@@ -475,7 +571,11 @@
               reader.result
             );
 
-          } catch (error) {}
+          } catch (error) {
+
+            console.log("Billedet kunne ikke gemmes.");
+
+          }
 
         };
 
@@ -529,3 +629,4 @@
 
 </body>
 </html>
+
