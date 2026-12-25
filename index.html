@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="da">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-
+  <title>QR-design – demo</title>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
@@ -59,8 +58,8 @@
     .title {
       position: relative;
       display: inline-block;
-      background: #007943;
-      border-radius: 5px;
+      background: #23395e;
+      border-radius: 12px;
       padding: 7px 12px;
       font-size: 19px;
       font-weight: 500;
@@ -69,7 +68,7 @@
       z-index: 1;
     }
 
-    /* Profilbillede og ur */
+    /* Ur og profilbillede */
 
     .top-header {
       position: relative;
@@ -130,68 +129,41 @@
       z-index: 1;
     }
 
-  
+    .demo-label {
+      background: #e7eefb;
+      color: #23395e;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 20px;
     }
 
-    /* QR-kodens container */
+    /* QR-kodens placering */
 
- .qr-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(240px, 100%);
-  aspect-ratio: 1 / 1;
-  height: auto;
-  margin: 0 auto;
-  padding: 0;
-  background: #ffffff;
-}
+    .qr-stage {
+      position: relative;
+      width: min(240px, 100%);
+      aspect-ratio: 1;
+      margin: 0 auto;
+      background: #ffffff;
+    }
 
-#qrcode {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
+    #qrcode {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
 
-#qrcode img,
-#qrcode canvas {
-  position: absolute;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-.center-badge {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 46px;
-  height: 46px;
-  border: 5px solid white;
-  border-radius: 9px;
-  background: #0AB969;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.center-badge svg {
-  width: 25px;
-  height: 25px;
-  fill: white;
-}
-
-    #qrcode img,
     #qrcode canvas {
+      display: block !important;
       width: 100% !important;
       height: 100% !important;
-      margin: 0 !important;
-      padding: 0 !important;
+    }
+
+    #qrcode img {
+      display: none !important;
     }
 
     /* Fødselsdagskage */
@@ -206,15 +178,17 @@
       border: 5px solid #ffffff;
       border-radius: 9px;
       background: #0AB969;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       pointer-events: none;
       z-index: 10;
     }
 
+    .center-badge[hidden] {
+      display: none;
+    }
+
     .center-badge svg {
-      display: block;
       width: 25px;
       height: 25px;
       fill: #ffffff;
@@ -261,19 +235,7 @@
       margin-top: 6px;
     }
 
-    /* Animationsknap */
-
-    #toggleQR {
-      margin-top: 18px;
-      padding: 8px 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      background: #f1f5f9;
-      color: #101822;
-      font-family: inherit;
-      font-size: 13px;
-      cursor: pointer;
-    }
+    /* Mindre mobilskærme */
 
     @media (max-width: 350px) {
 
@@ -301,8 +263,7 @@
       }
 
       .qr-stage {
-        width: 220px;
-        height: 220px;
+        width: min(220px, 100%);
       }
 
     }
@@ -327,10 +288,10 @@
     <!-- Overskrift -->
 
     <div class="title">
-      Aldersbevis
+      QR-design – demo
     </div>
 
-    <!-- Ur og profilbillede -->
+    <!-- Digitalt ur og profilbillede -->
 
     <div class="top-header">
 
@@ -355,15 +316,15 @@
            id="fileInput"
            accept="image/*">
 
-    <!-- QR-panel -->
+    <!-- Hvidt QR-panel -->
 
     <div class="qr-panel">
 
-    
-        
+      <div class="demo-label">
+        DEMO – Ikke gyldigt ID
       </div>
 
-      <!-- QR-kode og kage i samme container -->
+      <!-- QR-kode og fødselsdagskage -->
 
       <div class="qr-stage">
 
@@ -421,7 +382,7 @@
           </svg>
 
           <span>
-            QR-koden indeholder:
+            QR-koden indeholder: demodata
           </span>
 
         </div>
@@ -431,9 +392,8 @@
         </div>
 
         <div class="age-value">
-          18+ 
+          18+ (demo)
         </div>
-
 
       </div>
 
@@ -451,19 +411,30 @@
     let sequence = 0;
     let qrTimer = null;
 
-    // Generer demo-QR-kode
+    // Generer demo-QR-koden
 
-    const qr = new QRCode(
-      document.getElementById("qrcode"),
-      {
-        text: "DEMO-NOT-VALID",
-        width: 240,
-        height: 240,
-        colorDark: "#000000",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
-      }
-    );
+    const qr = typeof QRCode === "undefined"
+      ? null
+      : new QRCode(
+          document.getElementById("qrcode"),
+          {
+            text: "DEMO-NOT-VALID",
+            width: 240,
+            height: 240,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+          }
+        );
+
+    if (!qr) {
+
+      document.getElementById("qrcode").textContent =
+        "QR-biblioteket kunne ikke indlæses.";
+
+      document.querySelector(".center-badge").hidden = true;
+
+    }
 
     function nextQR() {
 
@@ -480,7 +451,7 @@
 
     function startQR() {
 
-      if (qrTimer !== null) return;
+      if (qrTimer !== null || !qr) return;
 
       nextQR();
 
@@ -498,31 +469,37 @@
 
     }
 
-  // Automatisk QR-animation
+    // Automatisk QR-animation
 
-const reducedMotion = window.matchMedia(
-  "(prefers-reduced-motion: reduce)"
-);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
 
-function updateAnimation() {
-  if (document.hidden || reducedMotion.matches) {
-    stopQR();
-  } else {
-    startQR();
-  }
-}
+    function updateAnimation() {
 
-updateAnimation();
+      if (document.hidden || reducedMotion.matches) {
 
-document.addEventListener(
-  "visibilitychange",
-  updateAnimation
-);
+        stopQR();
 
-reducedMotion.addEventListener(
-  "change",
-  updateAnimation
-);
+      } else {
+
+        startQR();
+
+      }
+
+    }
+
+    updateAnimation();
+
+    document.addEventListener(
+      "visibilitychange",
+      updateAnimation
+    );
+
+    reducedMotion.addEventListener(
+      "change",
+      updateAnimation
+    );
 
     // Digitalt ur
 
@@ -649,4 +626,3 @@ reducedMotion.addEventListener(
 
 </body>
 </html>
-
