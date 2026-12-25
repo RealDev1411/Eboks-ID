@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>QR Design Demo</title>
+  <title>Aldersbevis – Demo</title>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
@@ -107,14 +107,6 @@
       padding: 22px 18px 30px;
     }
 
-    .demo-label {
-      background: #fff0cc;
-      color: #804500;
-      padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 20px;
     }
 
     .qr-stage {
@@ -158,13 +150,21 @@
     }
 
     .info-pill {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: #f1f5f9;
       color: #64748b;
       font-size: 13px;
       padding: 6px 12px;
       border-radius: 999px;
       margin-top: 16px;
+    }
+
+    .info-pill svg {
+      width: 15px;
+      height: 15px;
     }
 
     .age-label {
@@ -199,12 +199,19 @@
 
   <main class="phone-card">
 
-    <!-- Gennemsigtigt dekorativt vandmærke -->
+    <!-- Dekorativt vandmærke -->
+
     <svg class="watermark" viewBox="0 0 180 180">
       <g id="watermarkDots" fill="white"></g>
     </svg>
 
-    <div class="title">Aldersbevis – demo</div>
+    <!-- Overskrift -->
+
+    <div class="title">
+      Aldersbevis – demo
+    </div>
+
+    <!-- Ur og profilbillede -->
 
     <div class="top-header">
 
@@ -225,12 +232,16 @@
 
     </div>
 
-    <input type="file" id="fileInput" accept="image/*">
+    <input type="file"
+           id="fileInput"
+           accept="image/*">
+
+    <!-- Hvidt QR-panel -->
 
     <div class="qr-panel">
 
       <div class="demo-label">
-        
+        DEMO – Ikke gyldigt ID
       </div>
 
       <div class="qr-stage">
@@ -238,6 +249,7 @@
         <div id="qrcode"></div>
 
         <!-- Fødselsdagskage -->
+
         <div class="center-badge">
 
           <svg viewBox="0 0 24 24">
@@ -269,10 +281,27 @@
 
       </div>
 
+      <!-- Information under QR-koden -->
+
       <div>
+
         <span class="info-pill">
-          QR-koden indeholder:
+
+          <svg viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               stroke-width="2">
+
+            <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/>
+
+            <path d="M9 12l2 2 4-4"/>
+
+          </svg>
+
+          QR-koden indeholder: demodata
+
         </span>
+
       </div>
 
       <div class="age-label">
@@ -280,10 +309,12 @@
       </div>
 
       <div class="age-value">
-        18+
+        18+ (demo)
       </div>
 
-
+      <button id="toggleQR">
+        Pause animation
+      </button>
 
     </div>
 
@@ -291,7 +322,8 @@
 
   <script>
 
-    // QR-opdateringshastighed
+    // QR-kodens opdateringshastighed
+
     const QR_PER_SECOND = 8;
     const QR_INTERVAL_MS = 1000 / QR_PER_SECOND;
 
@@ -299,6 +331,7 @@
     let qrTimer = null;
 
     // Generering af demo-QR-kode
+
     const qr = new QRCode(
       document.getElementById("qrcode"),
       {
@@ -344,7 +377,10 @@
 
     }
 
-    const toggleQR = document.getElementById("toggleQR");
+    // Pauseknap
+
+    const toggleQR =
+      document.getElementById("toggleQR");
 
     toggleQR.addEventListener("click", () => {
 
@@ -362,7 +398,8 @@
 
     });
 
-    // Respekter brugerens indstilling for reduceret bevægelse
+    // Reduceret bevægelse
+
     if (!window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches) {
@@ -375,18 +412,26 @@
 
     }
 
-    // Digitalt ur med sekunder
+    // Digitalt ur med kolon og sekunder
+
     function updateClock() {
 
       const now = new Date();
 
+      const hours = String(
+        now.getHours()
+      ).padStart(2, "0");
+
+      const minutes = String(
+        now.getMinutes()
+      ).padStart(2, "0");
+
+      const seconds = String(
+        now.getSeconds()
+      ).padStart(2, "0");
+
       document.getElementById("clock").textContent =
-        now.toLocaleTimeString("da-DK", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: false
-        });
+        hours + ":" + minutes + ":" + seconds;
 
     }
 
@@ -395,11 +440,14 @@
     setInterval(updateClock, 1000);
 
     // Profilbillede
-    const avatarImg = document.getElementById("avatarImg");
+
+    const avatarImg =
+      document.getElementById("avatarImg");
 
     try {
 
-      const savedAvatar = localStorage.getItem("passAvatar");
+      const savedAvatar =
+        localStorage.getItem("passAvatar");
 
       if (savedAvatar) {
         avatarImg.src = savedAvatar;
@@ -436,7 +484,9 @@
       });
 
     // Dekorativt vandmærke
-    const dots = document.getElementById("watermarkDots");
+
+    const dots =
+      document.getElementById("watermarkDots");
 
     for (let ring = 1; ring <= 7; ring++) {
 
@@ -444,7 +494,8 @@
 
       for (let i = 0; i < count; i++) {
 
-        const angle = i / count * Math.PI * 2;
+        const angle =
+          i / count * Math.PI * 2;
 
         const radius = ring * 11;
 
@@ -454,14 +505,19 @@
         );
 
         circle.setAttribute(
-          "cx", 90 + Math.cos(angle) * radius
+          "cx",
+          90 + Math.cos(angle) * radius
         );
 
         circle.setAttribute(
-          "cy", 90 + Math.sin(angle) * radius
+          "cy",
+          90 + Math.sin(angle) * radius
         );
 
-        circle.setAttribute("r", 1 + ring * 0.25);
+        circle.setAttribute(
+          "r",
+          1 + ring * 0.25
+        );
 
         dots.appendChild(circle);
 
