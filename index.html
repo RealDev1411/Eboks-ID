@@ -135,24 +135,56 @@
 
     /* QR-kodens container */
 
-    .qr-stage {
-      position: relative;
-      display: block;
-      width: 240px;
-      height: 240px;
-      max-width: 100%;
-      margin: 0 auto;
-      padding: 0;
-      background: #ffffff;
-    }
+ .qr-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(240px, 100%);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+  background: #ffffff;
+}
 
-    #qrcode {
-      display: block;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-    }
+#qrcode {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#qrcode img,
+#qrcode canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.center-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 46px;
+  height: 46px;
+  border: 5px solid white;
+  border-radius: 9px;
+  background: #0AB969;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.center-badge svg {
+  width: 25px;
+  height: 25px;
+  fill: white;
+}
 
     #qrcode img,
     #qrcode canvas {
@@ -402,9 +434,6 @@
           18+ 
         </div>
 
-        <button id="toggleQR">
-          Start animation
-        </button>
 
       </div>
 
@@ -469,30 +498,31 @@
 
     }
 
-    // Start og stop animation
+  // Automatisk QR-animation
 
-    const toggleQR =
-      document.getElementById("toggleQR");
+const reducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
 
-    toggleQR.addEventListener("click", () => {
+function updateAnimation() {
+  if (document.hidden || reducedMotion.matches) {
+    stopQR();
+  } else {
+    startQR();
+  }
+}
 
-      if (qrTimer !== null) {
+updateAnimation();
 
-        stopQR();
+document.addEventListener(
+  "visibilitychange",
+  updateAnimation
+);
 
-        toggleQR.textContent =
-          "Start animation";
-
-      } else {
-
-        startQR();
-
-        toggleQR.textContent =
-          "Pause animation";
-
-      }
-
-    });
+reducedMotion.addEventListener(
+  "change",
+  updateAnimation
+);
 
     // Digitalt ur
 
