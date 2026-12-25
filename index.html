@@ -11,14 +11,7 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: #0fa968;
-      background-image:
-        radial-gradient(circle at 96% 10%, rgba(102, 232, 168, 0.34) 0 3px, transparent 3.5px),
-        radial-gradient(circle at 88% 16%, rgba(102, 232, 168, 0.28) 0 4px, transparent 4.5px),
-        radial-gradient(circle at 93% 24%, rgba(102, 232, 168, 0.24) 0 5px, transparent 5.5px),
-        radial-gradient(circle at 82% 28%, rgba(102, 232, 168, 0.22) 0 4px, transparent 4.5px),
-        radial-gradient(circle at 97% 35%, rgba(102, 232, 168, 0.2) 0 6px, transparent 6.5px),
-        radial-gradient(circle at 86% 42%, rgba(102, 232, 168, 0.18) 0 3.5px, transparent 4px),
-        linear-gradient(180deg, #12b770 0%, #0a985c 100%);
+      background-image: linear-gradient(180deg, #12b770 0%, #0a985c 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -41,33 +34,49 @@
 
     .crown-watermark {
       position: absolute;
-      right: -18px;
-      top: 120px;
-      width: 170px;
-      height: 170px;
+      right: 0;
+      top: 70px;
+      width: 190px;
+      height: auto;
+      opacity: 0.9;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.42;
-      filter: drop-shadow(0 0 1px rgba(134, 239, 172, 0.35));
     }
 
-    .avatar-wrap,
-    .qr-panel,
-    .meta,
-    .bottom-btn {
+    .top-header,
+    .qr-panel {
       position: relative;
       z-index: 1;
+    }
+
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 0 auto 14px;
+      max-width: 316px;
+    }
+
+    .timestamp {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      min-width: 58px;
+      text-align: right;
     }
 
     .avatar-wrap {
       width: 88px;
       height: 88px;
-      margin: 0 auto 14px;
       border-radius: 18px;
       overflow: hidden;
       background: #d1d5db;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      flex-shrink: 0;
     }
 
     .avatar-wrap img {
@@ -77,10 +86,14 @@
       display: block;
     }
 
+    .header-spacer {
+      min-width: 58px;
+    }
+
     .qr-panel {
       width: 100%;
       max-width: 316px;
-      margin: 0 auto 14px;
+      margin: 0 auto;
       background: #ffffff;
       border-radius: 18px;
       padding: 22px 20px 20px;
@@ -93,15 +106,16 @@
       position: relative;
       padding: 4px;
       background: #ffffff;
-      animation: flicker 0.45s infinite;
+      animation: flicker 0.2s steps(2, end) infinite;
+      will-change: opacity, filter;
     }
 
     @keyframes flicker {
-      0%   { opacity: 1; filter: contrast(1); }
-      20%  { opacity: 0.94; filter: contrast(1.06); }
-      45%  { opacity: 0.99; filter: contrast(0.98); }
-      70%  { opacity: 0.92; filter: contrast(1.08); }
-      100% { opacity: 1; filter: contrast(1); }
+      0%   { opacity: 1;    filter: contrast(1) brightness(1); }
+      25%  { opacity: 0.86; filter: contrast(1.14) brightness(1.04); }
+      50%  { opacity: 0.97; filter: contrast(0.95) brightness(0.98); }
+      75%  { opacity: 0.82; filter: contrast(1.18) brightness(1.05); }
+      100% { opacity: 1;    filter: contrast(1) brightness(1); }
     }
 
     .center-badge {
@@ -119,6 +133,7 @@
       justify-content: center;
       pointer-events: none;
       box-shadow: 0 0 0 4px #ffffff;
+      z-index: 2;
     }
 
     .center-badge img {
@@ -170,67 +185,31 @@
       letter-spacing: -0.02em;
     }
 
-    .meta {
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 12px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .bottom-btn {
-      width: 100%;
-      max-width: 316px;
-      border: 0;
-      border-radius: 999px;
-      padding: 12px 18px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      cursor: pointer;
-    }
-
     #fileInput { display: none; }
   </style>
 </head>
 <body>
   <div class="phone-card">
-    <svg class="crown-watermark" viewBox="0 0 180 180" fill="none" aria-hidden="true">
-      <g fill="#5ee3a1">
-        <circle cx="132" cy="18" r="3.5" opacity="0.55" />
-        <circle cx="114" cy="28" r="4" opacity="0.5" />
-        <circle cx="148" cy="34" r="4.5" opacity="0.6" />
-        <circle cx="96" cy="42" r="3.5" opacity="0.45" />
-        <circle cx="128" cy="48" r="5" opacity="0.55" />
-        <circle cx="162" cy="54" r="5.5" opacity="0.5" />
-        <circle cx="80" cy="60" r="3" opacity="0.4" />
-        <circle cx="110" cy="66" r="4.5" opacity="0.5" />
-        <circle cx="142" cy="72" r="5.5" opacity="0.45" />
-        <circle cx="64" cy="80" r="3" opacity="0.35" />
-        <circle cx="92" cy="86" r="4" opacity="0.4" />
-      </g>
-      <g stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
-        <circle cx="118" cy="84" r="5" />
-        <path d="M118 72v7M114 75h8" />
-        <path d="M98 122c-10-4-14-18-6-28" />
-        <path d="M138 122c10-4 14-18 6-28" />
-        <path d="M108 124c-6-7-7-19-1-28" />
-        <path d="M128 124c6-7 7-19 1-28" />
-        <path d="M118 96v28" />
-        <path d="M94 134h48M98 142h40" />
-      </g>
-    </svg>
+    <img class="crown-watermark" src="crown-overlay.png" alt="" aria-hidden="true" onerror="this.style.display='none'" />
 
-    <div class="avatar-wrap" onclick="document.getElementById('fileInput').click()" title="Klik for at skifte profilbillede">
-      <img id="avatarImg" src="image.png" alt="Profilbillede" />
+    <div class="top-header">
+      <div class="timestamp" id="clock">--:--</div>
+      <div class="avatar-wrap" onclick="document.getElementById('fileInput').click()" title="Klik for at skifte profilbillede">
+        <img id="avatarImg" src="image.png" alt="Profilbillede" />
+      </div>
+      <div class="header-spacer" aria-hidden="true"></div>
     </div>
     <input type="file" id="fileInput" accept="image/*" />
 
     <div class="qr-panel">
       <div class="qr-stage">
         <div id="qrcode"></div>
-        <div class="center-badge">
-          <img src="birthday.png" alt="Fødselsdagskage" />
+        <div class="center-badge" id="centerBadge">
+          <img
+            src="birthday.png"
+            alt="Fødselsdagskage"
+            onerror="document.getElementById('centerBadge').style.display='none'"
+          />
         </div>
       </div>
 
@@ -246,19 +225,11 @@
         <div class="age-value">16+</div>
       </div>
     </div>
-
-    <div class="meta">
-      Tid: <span id="clock">--:--:--</span> · Næste kode om <span id="sec">15</span>s
-    </div>
-
-    <button class="bottom-btn" onclick="document.getElementById('fileInput').click()">
-      Skift billede
-    </button>
   </div>
 
   <script>
-    const INTERVAL = 15;
-    let left = INTERVAL;
+    const QR_INTERVAL_MS = 200; // 5 gange i sekundet
+    let seq = 0;
 
     const avatarImg = document.getElementById("avatarImg");
     const savedAvatar = localStorage.getItem("passAvatar");
@@ -275,34 +246,34 @@
       reader.readAsDataURL(file);
     });
 
-    function makeQR() {
-      const box = document.getElementById("qrcode");
-      box.innerHTML = "";
-      const payload = `AGE:16+|T:${Date.now().toString(36)}|R:${Math.random().toString(36).slice(2, 7)}`;
-      new QRCode(box, {
-        text: payload,
-        width: 212,
-        height: 212,
-        colorDark: "#0f172a",
-        colorLight: "#ffffff",
-        correctLevel: QRCode.CorrectLevel.H
+    const qrBox = document.getElementById("qrcode");
+    const qr = new QRCode(qrBox, {
+      text: "AGE:16+|INIT",
+      width: 212,
+      height: 212,
+      colorDark: "#0f172a",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    function nextQR() {
+      seq = (seq + 1) % 1000000;
+      const payload = `AGE:16+|T:${Date.now().toString(36)}|S:${seq}|R:${Math.random().toString(36).slice(2, 6)}`;
+      qr.makeCode(payload);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("da-DK", {
+        hour: "2-digit",
+        minute: "2-digit"
       });
     }
 
-    function tick() {
-      document.getElementById("clock").textContent = new Date().toLocaleTimeString("da-DK");
-      document.getElementById("sec").textContent = left;
-      if (left === 0) {
-        left = INTERVAL;
-        makeQR();
-      } else {
-        left--;
-      }
-    }
-
-    makeQR();
-    tick();
-    setInterval(tick, 1000);
+    nextQR();
+    updateClock();
+    setInterval(nextQR, QR_INTERVAL_MS);
+    setInterval(updateClock, 1000);
   </script>
 </body>
 </html>
