@@ -3,26 +3,175 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mit ID-kort</title>
-  <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
+  <title>16+ Pass</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #2e7d32;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #111827;
+    }
+    .phone-card {
+      width: 100%;
+      max-width: 390px;
+      background: #388e3c;
+      border-radius: 28px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+    .avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #d1d5db;
+      cursor: pointer;
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .qr-panel {
+      position: relative;
+      background: #f3f4f6;
+      border-radius: 20px;
+      padding: 22px 18px 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .qr-stage {
+      display: inline-flex;
+      position: relative;
+      padding: 8px;
+      background: #fff;
+      border-radius: 12px;
+      animation: drift 3s ease-in-out infinite alternate;
+    }
+    @keyframes drift {
+      0% { transform: translate(-3px, -2px) scale(0.99); }
+      100% { transform: translate(3px, 2px) scale(1.01); }
+    }
+    .center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      background: #2e7d32;
+      border: 3px solid #ffffff;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .age-label {
+      margin-top: 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #111827;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: #e8f5e9;
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bottom-btn {
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    #fileInput { display: none; }
+  </style>
 </head>
 <body>
-  <main class="container">
-    <div class="card">
-      <img src="image.png" alt="Forsidebillede" class="card-image" />
-      <div class="card-body">
-        <h1>Titel her</h1>
-        <p>Kort beskrivelse eller tekst.</p>
-      </div>
+  <div class="phone-card">
+    <div class="avatar-wrap" onclick="document.getElementById('fileInput').click()" title="Klik for at skifte billede">
+      <img id="avatarImg" src="image.png" alt="Profilbillede" />
     </div>
-  </main>
+    <input type="file" id="fileInput" accept="image/*" />
+
+    <div class="qr-panel">
+      <div class="qr-stage">
+        <div id="qrcode"></div>
+        <div class="center-badge"></div>
+      </div>
+      <div class="age-label">16+</div>
+    </div>
+
+    <div class="meta">
+      Tid: <span id="clock">--:--:--</span> · Næste kode om <span id="sec">15</span>s
+    </div>
+
+    <button class="bottom-btn" onclick="document.getElementById('fileInput').click()">
+      Skift billede
+    </button>
+  </div>
+
+  <script>
+    const INTERVAL = 15;
+    let left = INTERVAL;
+
+    const avatarImg = document.getElementById("avatarImg");
+    const saved = localStorage.getItem("passAvatar");
+    if (saved) avatarImg.src = saved;
+
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarImg.src = reader.result;
+        try { localStorage.setItem("passAvatar", reader.result); } catch (_) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function makeQR() {
+      const box = document.getElementById("qrcode");
+      box.innerHTML = "";
+      const payload = "PASS-16-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      new QRCode(box, {
+        text: payload,
+        width: 210,
+        height: 210,
+        colorDark: "#111827",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+      });
+    }
+
+    function tick() {
+      document.getElementById("clock").textContent = new Date().toLocaleTimeString("da-DK");
+      document.getElementById("sec").textContent = left;
+      if (left === 0) {
+        left = INTERVAL;
+        makeQR();
+      } else {
+        left--;
+      }
+    }
+
+    makeQR();
+    tick();
+    setInterval(tick, 1000);
+  </script>
 </body>
 </html>
