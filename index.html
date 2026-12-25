@@ -3,60 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>16 Pass</title>
+  <title>16+ Pass</title>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #2e7d32;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #0fa968;
+      background-image:
+        radial-gradient(circle at 96% 10%, rgba(102, 232, 168, 0.34) 0 3px, transparent 3.5px),
+        radial-gradient(circle at 88% 16%, rgba(102, 232, 168, 0.28) 0 4px, transparent 4.5px),
+        radial-gradient(circle at 93% 24%, rgba(102, 232, 168, 0.24) 0 5px, transparent 5.5px),
+        radial-gradient(circle at 82% 28%, rgba(102, 232, 168, 0.22) 0 4px, transparent 4.5px),
+        radial-gradient(circle at 97% 35%, rgba(102, 232, 168, 0.2) 0 6px, transparent 6.5px),
+        radial-gradient(circle at 86% 42%, rgba(102, 232, 168, 0.18) 0 3.5px, transparent 4px),
+        linear-gradient(180deg, #12b770 0%, #0a985c 100%);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
       color: #111827;
+      overflow-x: hidden;
     }
+
     .phone-card {
+      position: relative;
       width: 100%;
       max-width: 390px;
-      background: #388e3c;
+      background: transparent;
       border-radius: 28px;
-      padding: 24px 20px;
+      padding: 18px 14px 20px;
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
     }
-    .avatar-wrap {
+
+    .crown-watermark {
+      position: absolute;
+      right: -18px;
+      top: 120px;
+      width: 170px;
+      height: 170px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 1px rgba(134, 239, 172, 0.35));
+    }
+
+    .avatar-wrap,
+    .qr-panel,
+    .meta,
+    .bottom-btn {
       position: relative;
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 18px;
-      border-radius: 20px;
+      z-index: 1;
+    }
+
+    .avatar-wrap {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
       overflow: hidden;
       background: #d1d5db;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
     }
+
     .avatar-wrap img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .qr-panel {
-      background: #f3f4f6;
-      border-radius: 20px;
-      padding: 22px 18px 18px;
-      margin-bottom: 16px;
+      width: 100%;
+      max-width: 316px;
+      margin: 0 auto 14px;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
       text-align: center;
     }
+
     .qr-stage {
       display: inline-flex;
       position: relative;
-      padding: 8px;
+      padding: 4px;
       background: #ffffff;
-      border-radius: 12px;
       animation: flicker 0.45s infinite;
     }
+
     @keyframes flicker {
       0%   { opacity: 1; filter: contrast(1); }
       20%  { opacity: 0.94; filter: contrast(1.06); }
@@ -64,81 +103,124 @@
       70%  { opacity: 0.92; filter: contrast(1.08); }
       100% { opacity: 1; filter: contrast(1); }
     }
+
     .center-badge {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 40px;
-      height: 40px;
+      width: 46px;
+      height: 46px;
       transform: translate(-50%, -50%);
       background: #ffffff;
-      border: 3px solid #2e7d32;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      box-shadow: 0 0 0 4px #ffffff;
     }
+
     .center-badge img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      border-radius: 8px;
       display: block;
     }
-    .info-box {
+
+    .info-stack {
       margin-top: 16px;
-      text-align: left;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 12px 14px;
-      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
-    .info-heading {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 8px;
-    }
-    .field-label {
-      display: block;
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      color: #64748b;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #4b5563;
-      margin-bottom: 4px;
+      padding: 6px 12px;
+      border-radius: 999px;
     }
-    .field-input {
-      width: 100%;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #111827;
-      background: #f9fafb;
+
+    .info-pill svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
+
+    .age-label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #64748b;
+      line-height: 1.2;
+    }
+
+    .age-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
     .meta {
-      font-size: 0.85rem;
-      color: #e8f5e9;
-      margin-bottom: 14px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 12px;
       font-variant-numeric: tabular-nums;
     }
+
     .bottom-btn {
       width: 100%;
+      max-width: 316px;
       border: 0;
       border-radius: 999px;
-      padding: 13px 18px;
-      font-size: 0.95rem;
+      padding: 12px 18px;
+      font-size: 0.92rem;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
       cursor: pointer;
     }
+
     #fileInput { display: none; }
   </style>
 </head>
 <body>
   <div class="phone-card">
+    <svg class="crown-watermark" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+      <g fill="#5ee3a1">
+        <circle cx="132" cy="18" r="3.5" opacity="0.55" />
+        <circle cx="114" cy="28" r="4" opacity="0.5" />
+        <circle cx="148" cy="34" r="4.5" opacity="0.6" />
+        <circle cx="96" cy="42" r="3.5" opacity="0.45" />
+        <circle cx="128" cy="48" r="5" opacity="0.55" />
+        <circle cx="162" cy="54" r="5.5" opacity="0.5" />
+        <circle cx="80" cy="60" r="3" opacity="0.4" />
+        <circle cx="110" cy="66" r="4.5" opacity="0.5" />
+        <circle cx="142" cy="72" r="5.5" opacity="0.45" />
+        <circle cx="64" cy="80" r="3" opacity="0.35" />
+        <circle cx="92" cy="86" r="4" opacity="0.4" />
+      </g>
+      <g stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+        <circle cx="118" cy="84" r="5" />
+        <path d="M118 72v7M114 75h8" />
+        <path d="M98 122c-10-4-14-18-6-28" />
+        <path d="M138 122c10-4 14-18 6-28" />
+        <path d="M108 124c-6-7-7-19-1-28" />
+        <path d="M128 124c6-7 7-19 1-28" />
+        <path d="M118 96v28" />
+        <path d="M94 134h48M98 142h40" />
+      </g>
+    </svg>
+
     <div class="avatar-wrap" onclick="document.getElementById('fileInput').click()" title="Klik for at skifte profilbillede">
       <img id="avatarImg" src="image.png" alt="Profilbillede" />
     </div>
@@ -148,20 +230,20 @@
       <div class="qr-stage">
         <div id="qrcode"></div>
         <div class="center-badge">
-          <img src="birthday.png" alt="Fødselsdagsikon" />
+          <img src="birthday.png" alt="Fødselsdagskage" />
         </div>
       </div>
 
-      <div class="info-box">
-        <div class="info-heading">QR-koden indeholder:</div>
-        <label class="field-label" for="ageLimitInput">Aldersgrænse</label>
-        <input
-          id="ageLimitInput"
-          class="field-input"
-          type="text"
-          value="16"
-          aria-label="Aldersgrænse"
-        />
+      <div class="info-stack">
+        <div class="info-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 3l7 3v6c0 5-3.2 8.2-7 9-3.8-.8-7-4-7-9V6l7-3z" />
+            <path d="M9.5 12.2l1.7 1.7 3.5-3.6" />
+          </svg>
+          <span>QR-koden indeholder:</span>
+        </div>
+        <div class="age-label">Aldersgrænse</div>
+        <div class="age-value">16+</div>
       </div>
     </div>
 
@@ -193,25 +275,15 @@
       reader.readAsDataURL(file);
     });
 
-    const ageInput = document.getElementById("ageLimitInput");
-    const savedAge = localStorage.getItem("passAgeLimit");
-    if (savedAge !== null) ageInput.value = savedAge;
-
-    ageInput.addEventListener("input", () => {
-      try { localStorage.setItem("passAgeLimit", ageInput.value); } catch (_) {}
-      makeQR();
-    });
-
     function makeQR() {
       const box = document.getElementById("qrcode");
       box.innerHTML = "";
-      const age = (ageInput.value || "16").trim();
-      const payload = `AGE:${age}|T:${Date.now().toString(36)}|R:${Math.random().toString(36).slice(2, 7)}`;
+      const payload = `AGE:16+|T:${Date.now().toString(36)}|R:${Math.random().toString(36).slice(2, 7)}`;
       new QRCode(box, {
         text: payload,
-        width: 210,
-        height: 210,
-        colorDark: "#111827",
+        width: 212,
+        height: 212,
+        colorDark: "#0f172a",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
