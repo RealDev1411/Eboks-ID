@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>QR-design – demo</title>
+  <title>16+ Pass</title>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 
   <style>
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -29,7 +28,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      padding: 16px;
       color: #ffffff;
+      overflow-x: hidden;
     }
 
     .phone-card {
@@ -42,34 +43,17 @@
     }
 
     /* Dekorativt vandmærke */
-
     .watermark {
       position: absolute;
       right: -25px;
       top: 90px;
       width: 155px;
-      opacity: 0.15;
+      opacity: 0.22;
       pointer-events: none;
       z-index: 0;
     }
 
-    /* Overskrift */
-
-    .title {
-      position: relative;
-      display: inline-block;
-      background: #23395e;
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 19px;
-      font-weight: 500;
-      letter-spacing: -0.4px;
-      margin-bottom: 20px;
-      z-index: 1;
-    }
-
     /* Ur og profilbillede */
-
     .top-header {
       position: relative;
       display: grid;
@@ -99,7 +83,7 @@
       border: 3px solid #ffffff;
       border-radius: 15px;
       padding: 4px;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.2);
       cursor: pointer;
       overflow: hidden;
     }
@@ -117,7 +101,6 @@
     }
 
     /* Hvidt panel */
-
     .qr-panel {
       position: relative;
       width: 100%;
@@ -126,24 +109,32 @@
       border-radius: 10px;
       padding: 22px 18px 30px;
       text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.16);
       z-index: 1;
     }
 
-    }
-
-    /* QR-kodens placering */
-
+    /* QR-kodens placering og flimren */
     .qr-stage {
       position: relative;
-      width: min(240px, 100%);
-      aspect-ratio: 1;
+      width: 240px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
       margin: 0 auto;
       background: #ffffff;
+      animation: flicker 0.2s steps(2, end) infinite;
+      will-change: opacity, filter;
+    }
+
+    @keyframes flicker {
+      0%   { opacity: 1;    filter: contrast(1) brightness(1); }
+      25%  { opacity: 0.86; filter: contrast(1.14) brightness(1.04); }
+      50%  { opacity: 0.97; filter: contrast(0.95) brightness(0.98); }
+      75%  { opacity: 0.82; filter: contrast(1.18) brightness(1.05); }
+      100% { opacity: 1;    filter: contrast(1) brightness(1); }
     }
 
     #qrcode {
-      position: absolute;
-      inset: 0;
+      position: relative;
       width: 100%;
       height: 100%;
     }
@@ -159,7 +150,6 @@
     }
 
     /* Fødselsdagskage */
-
     .center-badge {
       position: absolute;
       top: 50%;
@@ -187,7 +177,6 @@
     }
 
     /* Information under QR-koden */
-
     .info-stack {
       display: flex;
       flex-direction: column;
@@ -228,9 +217,7 @@
     }
 
     /* Mindre mobilskærme */
-
     @media (max-width: 350px) {
-
       .phone-card {
         padding: 20px 10px;
       }
@@ -255,72 +242,40 @@
       }
 
       .qr-stage {
-        width: min(220px, 100%);
+        width: 220px;
       }
-
     }
-
   </style>
 </head>
 
 <body>
-
   <main class="phone-card">
-
     <!-- Dekorativt vandmærke -->
-
-    <svg class="watermark"
-         viewBox="0 0 180 180"
-         aria-hidden="true">
-
+    <svg class="watermark" viewBox="0 0 180 180" aria-hidden="true">
       <g id="watermarkDots" fill="white"></g>
-
     </svg>
 
-
     <!-- Digitalt ur og profilbillede -->
-
     <div class="top-header">
+      <div class="timestamp" id="clock">00:00:00</div>
 
-      <div class="timestamp" id="clock">
-        00:00:00
-      </div>
-
-      <div class="avatar-wrap"
-           onclick="document.getElementById('fileInput').click()">
-
-        <img id="avatarImg"
-             src="image.png"
-             alt="Profilbillede">
-
+      <div class="avatar-wrap" onclick="document.getElementById('fileInput').click()" title="Klik for at skifte profilbillede">
+        <img id="avatarImg" src="image.png" alt="Profilbillede">
       </div>
 
       <div aria-hidden="true"></div>
-
     </div>
 
-    <input type="file"
-           id="fileInput"
-           accept="image/*">
+    <input type="file" id="fileInput" accept="image/*">
 
     <!-- Hvidt QR-panel -->
-
     <div class="qr-panel">
-
-      <div class="demo-label">
-        
-      </div>
-
       <!-- QR-kode og fødselsdagskage -->
-
       <div class="qr-stage">
-
         <div id="qrcode"></div>
 
         <div class="center-badge">
-
-          <svg viewBox="0 0 24 24">
-
+          <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="
               M6 1 Q2 6 6 6 Q10 6 6 1
               M12 1 Q8 6 12 6 Q16 6 12 1
@@ -344,68 +299,39 @@
               Q20 21 22 19
               V23 H2 Z
             "/>
-
           </svg>
-
         </div>
-
       </div>
 
       <!-- Information under QR-koden -->
-
       <div class="info-stack">
-
         <div class="info-pill">
-
-          <svg viewBox="0 0 24 24"
-               fill="none"
-               stroke="currentColor"
-               stroke-width="2">
-
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6z"/>
-
             <path d="M9 12l2 2 4-4"/>
-
           </svg>
-
-          <span>
-            QR-koden indeholder:
-          </span>
-
+          <span>QR-koden indeholder:</span>
         </div>
 
-        <div class="age-label">
-          Aldersgrænse
-        </div>
-
-        <div class="age-value">
-          18+ 
-        </div>
-
+        <div class="age-label">Aldersgrænse</div>
+        <div class="age-value">16+</div>
       </div>
-
     </div>
-
   </main>
 
   <script>
-
-    // QR-kodens opdateringshastighed
-
-    const QR_PER_SECOND = 8;
+    const QR_PER_SECOND = 5;
     const QR_INTERVAL_MS = 1000 / QR_PER_SECOND;
 
     let sequence = 0;
     let qrTimer = null;
-
-    // Generer demo-QR-koden
 
     const qr = typeof QRCode === "undefined"
       ? null
       : new QRCode(
           document.getElementById("qrcode"),
           {
-            text: "DEMO-NOT-VALID",
+            text: "AGE:16+|INIT",
             width: 240,
             height: 240,
             colorDark: "#000000",
@@ -415,201 +341,93 @@
         );
 
     if (!qr) {
-
-      document.getElementById("qrcode").textContent =
-        "QR-biblioteket kunne ikke indlæses.";
-
+      document.getElementById("qrcode").textContent = "QR-biblioteket kunne ikke indlæses.";
       document.querySelector(".center-badge").hidden = true;
-
     }
 
     function nextQR() {
-
       sequence++;
-
-      const payload =
-        "DEMO-NOT-VALID|" +
-        Date.now() + "|" +
-        sequence;
-
+      const payload = "AGE:16+|" + Date.now() + "|" + sequence;
       qr.makeCode(payload);
-
     }
 
     function startQR() {
-
       if (qrTimer !== null || !qr) return;
-
       nextQR();
-
-      qrTimer = setInterval(
-        nextQR,
-        QR_INTERVAL_MS
-      );
-
+      qrTimer = setInterval(nextQR, QR_INTERVAL_MS);
     }
 
     function stopQR() {
-
       clearInterval(qrTimer);
       qrTimer = null;
-
     }
 
-    // Automatisk QR-animation
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     function updateAnimation() {
-
       if (document.hidden || reducedMotion.matches) {
-
         stopQR();
-
       } else {
-
         startQR();
-
       }
-
     }
 
     updateAnimation();
-
-    document.addEventListener(
-      "visibilitychange",
-      updateAnimation
-    );
-
-    reducedMotion.addEventListener(
-      "change",
-      updateAnimation
-    );
-
-    // Digitalt ur
+    document.addEventListener("visibilitychange", updateAnimation);
+    reducedMotion.addEventListener("change", updateAnimation);
 
     function updateClock() {
-
       const now = new Date();
-
-      const hours = String(
-        now.getHours()
-      ).padStart(2, "0");
-
-      const minutes = String(
-        now.getMinutes()
-      ).padStart(2, "0");
-
-      const seconds = String(
-        now.getSeconds()
-      ).padStart(2, "0");
-
-      document.getElementById("clock").textContent =
-        hours + ":" + minutes + ":" + seconds;
-
+      const hours = String(now.getHours()).padStart(2, "0");
+      const minutes = String(now.getMinutes()).padStart(2, "0");
+      const seconds = String(now.getSeconds()).padStart(2, "0");
+      document.getElementById("clock").textContent = hours + ":" + minutes + ":" + seconds;
     }
 
     updateClock();
-
     setInterval(updateClock, 1000);
 
-    // Profilbillede
-
-    const avatarImg =
-      document.getElementById("avatarImg");
+    const avatarImg = document.getElementById("avatarImg");
 
     try {
-
-      const savedAvatar =
-        localStorage.getItem("passAvatar");
-
+      const savedAvatar = localStorage.getItem("passAvatar");
       if (savedAvatar) {
         avatarImg.src = savedAvatar;
       }
-
     } catch (error) {
-
       console.log("Profilbillede kunne ikke indlæses.");
-
     }
 
-    document.getElementById("fileInput")
-      .addEventListener("change", (event) => {
+    document.getElementById("fileInput").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
 
-        const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarImg.src = reader.result;
+        try {
+          localStorage.setItem("passAvatar", reader.result);
+        } catch (error) {
+          console.log("Billedet kunne ikke gemmes.");
+        }
+      };
+      reader.readAsDataURL(file);
+    });
 
-        if (!file) return;
-
-        const reader = new FileReader();
-
-        reader.onload = () => {
-
-          avatarImg.src = reader.result;
-
-          try {
-
-            localStorage.setItem(
-              "passAvatar",
-              reader.result
-            );
-
-          } catch (error) {
-
-            console.log("Billedet kunne ikke gemmes.");
-
-          }
-
-        };
-
-        reader.readAsDataURL(file);
-
-      });
-
-    // Dekorativt vandmærke
-
-    const dots =
-      document.getElementById("watermarkDots");
+    const dots = document.getElementById("watermarkDots");
 
     for (let ring = 1; ring <= 7; ring++) {
-
       const count = ring * 7;
-
       for (let i = 0; i < count; i++) {
-
-        const angle =
-          i / count * Math.PI * 2;
-
+        const angle = (i / count) * Math.PI * 2;
         const radius = ring * 11;
-
-        const circle = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "circle"
-        );
-
-        circle.setAttribute(
-          "cx",
-          90 + Math.cos(angle) * radius
-        );
-
-        circle.setAttribute(
-          "cy",
-          90 + Math.sin(angle) * radius
-        );
-
-        circle.setAttribute(
-          "r",
-          1 + ring * 0.25
-        );
-
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", 90 + Math.cos(angle) * radius);
+        circle.setAttribute("cy", 90 + Math.sin(angle) * radius);
+        circle.setAttribute("r", 1 + ring * 0.25);
         dots.appendChild(circle);
-
       }
-
     }
-
   </script>
-
 </body>
 </html>
